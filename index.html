@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modi · 3D Motivational Speech Studio</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">
+      <span class="monogram">M</span>
+      <span>MODI <small>3D SPEECH STUDIO</small></span>
+    </a>
+    <div class="header-meta">
+      <span class="tag accent">3-DAY AI TOOL WORKSHOP</span>
+      <button id="btn-stage-mode" class="stage-btn" title="Fullscreen projector mode (F)">Stage Mode</button>
+      <span id="status-chip" class="status-chip ready"><i class="dot"></i><span>Initializing…</span></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-panel">
+      <div class="stage-top">
+        <div>
+          <span class="eyebrow">DIGITAL HUMAN / FINALE ADDRESS</span>
+          <h1>3-Day AI Tool Workshop<br /><span class="muted">Motivational Speech &amp; Real-Time Lip-Sync</span></h1>
+        </div>
+        <div class="stage-controls-top">
+          <div class="pill-group" id="view-tabs" role="tablist" aria-label="Camera views">
+            <button class="active" data-view="front">Front</button>
+            <button data-view="threeQuarter">3/4</button>
+            <button data-view="profile">Profile</button>
+            <button data-view="closeup">Close-Up</button>
+          </div>
+          <div class="pill-group" id="light-tabs" role="tablist" aria-label="Lighting presets">
+            <button class="active" data-light="studio">Studio</button>
+            <button data-light="warm">Warm</button>
+            <button data-light="dramatic">Rim</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stage">
+        <div id="loading-overlay">
+          <div class="spinner"></div>
+          <p>Loading 3D bust &amp; workshop speech audio…</p>
+        </div>
+        <div class="stage-hud top-left">
+          <span class="live-dot" id="speech-dot"></span>
+          <span id="mode-label">Ready · Idle Breathing</span>
+        </div>
+        <div class="stage-hud top-right">
+          <span id="viseme-badge" class="viseme-badge">REST</span>
+          <span id="fps-badge" class="fps-badge">— FPS</span>
+        </div>
+        <div class="stage-hud bottom-left orbit-hint">
+          Drag to orbit · Scroll to zoom · Double-click reset · Press F for Stage Mode
+        </div>
+        <div class="stage-hud bottom-right mini-bars" aria-hidden="true">
+          <div><small>JAW</small><span class="bar"><i id="hud-jaw"></i></span></div>
+          <div><small>SMILE</small><span class="bar"><i id="hud-smile"></i></span></div>
+          <div><small>ROUND</small><span class="bar"><i id="hud-round"></i></span></div>
+          <div><small>BLINK</small><span class="bar"><i id="hud-blink"></i></span></div>
+        </div>
+      </div>
+
+      <div class="stage-bottom">
+        <span><strong id="vert-count">—</strong> vertices</span>
+        <span><strong>FFT Formant</strong> real-time lip-sync</span>
+        <span><strong>Synced</strong> workshop audio</span>
+        <span>Mentor: <strong>Sai Satish Dhamaraju</strong></span>
+      </div>
+    </section>
+
+    <aside>
+      <div class="panel-header">
+        <span class="eyebrow">MOTIVATIONAL SPEECH</span>
+        <span class="sub-tag">AUDIO READY</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">3-Day AI Tool Workshop · Final Day</div>
+        <p class="help-line">Plays your uploaded speech audio with real-time Web Audio FFT lip-sync and synced projector subtitles.</p>
+
+        <audio id="speech-audio" src="./assets/workshop_speech.mp3" preload="auto"></audio>
+        <audio id="greeting-audio" src="./assets/greeting_sai.mp3" preload="auto"></audio>
+
+        <div class="progress-wrap">
+          <input id="audio-seek" type="range" min="0" max="52" step="0.05" value="0" aria-label="Audio progress" />
+          <div class="time-row">
+            <span id="time-current">0:00</span>
+            <span id="time-total">0:52</span>
+          </div>
+        </div>
+
+        <div class="btn-row primary-actions">
+          <button id="btn-play" class="primary">Play Speech <span>▸</span></button>
+          <button id="btn-pause" disabled>Pause</button>
+          <button id="btn-stop" disabled>Stop</button>
+        </div>
+
+        <div class="voice-trigger-box">
+          <button id="btn-voice-listen" class="voice-btn"><span>🎤</span> Enable Voice Trigger</button>
+          <p id="voice-status" class="help-line">Say <strong>“Hi Modi”</strong> → replies “Hi Sai Satish Dhamaraju!” · Say <strong>“Speech”</strong> → starts workshop audio.</p>
+        </div>
+
+        <div class="replace-row">
+          <label class="setting-row" style="grid-template-columns: 52px 1fr 34px; margin: 0;">
+            <span>Volume</span>
+            <input id="audio-vol" type="range" min="0" max="1" step="0.05" value="1" />
+            <output id="audio-vol-val">100%</output>
+          </label>
+          <label class="file-btn" title="Optional: load a modified audio file">
+            Replace Audio
+            <input id="audio-replace" type="file" accept="audio/*" hidden />
+          </label>
+        </div>
+      </div>
+
+      <canvas id="waveform" width="320" height="58"></canvas>
+
+      <div class="section-label">SPEECH TRANSCRIPT (CLICK LINE TO JUMP)</div>
+      <div class="transcript-box" id="transcript-box"></div>
+
+      <div class="section-label">QUICK EXPRESSIONS</div>
+      <div class="expr-grid">
+        <button data-expr="neutral">Neutral</button>
+        <button data-expr="smile">Warm Smile</button>
+        <button data-expr="talk">Speaking</button>
+        <button data-expr="serious">Serious</button>
+        <button data-expr="greet">Greet Nod</button>
+        <button id="btn-blink">Blink Now</button>
+      </div>
+
+      <details>
+        <summary>Visual &amp; Rig Options <span>＋</span></summary>
+        <div class="sliders">
+          <label><span>Sensitivity</span><input id="opt-gain" type="range" min="0.6" max="3.0" step="0.1" value="1.6" /><output>1.6</output></label>
+          <label><span>Skin Warmth</span><input type="range" id="opt-warmth" min="0.85" max="1.25" step="0.01" value="1.03" /><output>1.03</output></label>
+          <label><span>Smoothness</span><input type="range" id="opt-smooth" min="4" max="24" step="1" value="15" /><output>15</output></label>
+          <label><span>Head Yaw</span><input type="range" data-ctrl="headYaw" min="-0.45" max="0.45" step="0.01" value="0" /><output>0.00</output></label>
+          <label><span>Head Pitch</span><input type="range" data-ctrl="headPitch" min="-0.28" max="0.28" step="0.01" value="0" /><output>0.00</output></label>
+          <label><span>Jaw Offset</span><input type="range" data-ctrl="jaw" min="0" max="1" step="0.01" value="0" /><output>0.00</output></label>
+          <label><span>Smile</span><input type="range" data-ctrl="smile" min="0" max="1" step="0.01" value="0.08" /><output>0.08</output></label>
+        </div>
+        <div class="toggles">
+          <label class="toggle"><span>Auto-Blink &amp; Idle Motion</span><input id="opt-idle" type="checkbox" checked /><i></i></label>
+          <label class="toggle"><span>Expressive Brows on Speech</span><input id="opt-speech-brows" type="checkbox" checked /><i></i></label>
+          <label class="toggle"><span>3D Glasses Glint Overlay</span><input id="opt-glasses" type="checkbox" /><i></i></label>
+          <label class="toggle"><span>Wireframe Overlay</span><input id="opt-wire" type="checkbox" /><i></i></label>
+        </div>
+      </details>
+
+      <p id="notice" class="notice">Ready. Click “Play Speech”, press Space, or enable Voice Trigger.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <span>AI-SIMULATED EDUCATIONAL PRESENTATION · 3-DAY AI TOOL WORKSHOP</span>
+    <span>Mentor: Sai Satish Dhamaraju</span>
+    <span>100% Local WebGL</span>
+  </footer>
+
+  <script type="module" src="./src/studio.js"></script>
+</body>
+</html>
