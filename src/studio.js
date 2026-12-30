@@ -66,11 +66,9 @@ const controls = new OrbitControls(camera, stage);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.minDistance = 1.65;
-controls.maxDistance = 6.2;
-controls.maxPolarAngle = Math.PI * 0.60;
-controls.minPolarAngle = Math.PI * 0.34;
-controls.minAzimuthAngle = -0.62;
-controls.maxAzimuthAngle = 0.62;
+controls.maxDistance = 7.2;
+controls.maxPolarAngle = Math.PI * 0.62;
+controls.minPolarAngle = Math.PI * 0.28;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -84,7 +82,7 @@ const floorDisk = new THREE.Mesh(
   new THREE.MeshBasicMaterial({ color: 0x202733, transparent: true, opacity: 0.38 })
 );
 floorDisk.rotation.x = -Math.PI / 2;
-floorDisk.position.set(0, -0.89, -0.05);
+floorDisk.position.set(0, -1.03, -0.18);
 scene.add(floorDisk);
 
 const ring = new THREE.Mesh(
@@ -92,7 +90,7 @@ const ring = new THREE.Mesh(
   new THREE.MeshBasicMaterial({ color: 0xe58e49, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
 );
 ring.rotation.x = -Math.PI / 2;
-ring.position.set(0, -0.88, -0.05);
+ring.position.set(0, -1.02, -0.18);
 scene.add(ring);
 
 function resize() {
@@ -110,10 +108,10 @@ new ResizeObserver(() => {
 resize();
 
 const CAMERA_VIEWS = {
-  front:        { target: [-0.04, 0.05, 0.0],   pos: [0.0, 0.12, 4.15] },
-  threeQuarter: { target: [-0.04, 0.05, 0.0],   pos: [1.18, 0.16, 3.85] },
-  profile:      { target: [-0.08, 0.08, 0.0],   pos: [-1.45, 0.18, 3.65] },
-  closeup:      { target: [-0.14, 0.26, 0.22],  pos: [-0.14, 0.26, 2.05] },
+  front:        { target: [0, 0.14, 0.0],   pos: [0.0, 0.18, 4.15] },
+  threeQuarter: { target: [0, 0.14, -0.02], pos: [1.32, 0.22, 3.95] },
+  profile:      { target: [0, 0.16, -0.05], pos: [4.15, 0.18, 0.12] },
+  closeup:      { target: [0, 0.12, 0.34],  pos: [0.28, 0.16, 2.25] },
 };
 
 let camGoal = null;
@@ -129,15 +127,15 @@ stage.addEventListener('dblclick', () => setView('front'));
 
 const LIGHT_PRESETS = {
   studio: {
-    key: 0xfff1dc, keyDir: [-0.28, 0.58, 0.85], fill: 0xf4eadb, rim: 0xffd7a3, ambient: 0.68,
-    bg: 'radial-gradient(ellipse at 50% 38%, #36383d 0%, #1c1f26 58%, #0e1116 100%)',
+    key: 0xfff1dc, keyDir: [-0.22, 0.68, 0.82], fill: 0xf4eadb, rim: 0xffd7a3, ambient: 0.62,
+    bg: 'radial-gradient(ellipse at 50% 38%, #3a3833 0%, #202227 58%, #101318 100%)',
   },
   warm: {
-    key: 0xffdeb4, keyDir: [-0.45, 0.48, 0.86], fill: 0xe8d6c0, rim: 0xffa85c, ambient: 0.62,
+    key: 0xffdeb4, keyDir: [-0.45, 0.48, 0.86], fill: 0xe8d6c0, rim: 0xffa85c, ambient: 0.56,
     bg: 'radial-gradient(ellipse at 50% 42%, #3a2d24 0%, #1d1714 62%, #110d0b 100%)',
   },
   dramatic: {
-    key: 0xfff0dd, keyDir: [-0.82, 0.35, 0.58], fill: 0x7b96bf, rim: 0xffb86b, ambient: 0.42,
+    key: 0xfff0dd, keyDir: [-0.88, 0.35, 0.55], fill: 0x7b96bf, rim: 0xffb86b, ambient: 0.36,
     bg: 'radial-gradient(ellipse at 50% 40%, #232a36 0%, #0d1117 65%, #07090d 100%)',
   },
 };

@@ -735,14 +735,10 @@ body.stage-fullscreen aside {
 }
 .file-btn:hover { color: var(--text); border-color: var(--accent); }
 
-aside > * {
-  flex-shrink: 0;
-}
 .transcript-box {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-height: 150px;
   max-height: 220px;
   overflow-y: auto;
   padding-right: 2px;
